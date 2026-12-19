@@ -30,3 +30,11 @@ Copy `.env.example` to `.env.local` and fill `VITE_SUPABASE_URL` and `VITE_SUPAB
 3. Map one legacy observation and nested price entries to `observations` and `observation_prices`.
 4. Test insert/update/delete and multi-branch visibility in a non-production branch.
 5. Only after acceptance, prepare deployment on `feature/supabase-sync`.
+
+## Master Data Cabang & Sales (Supabase Realtime)
+Jalankan file `supabase/schema.sql` di **Supabase Dashboard → SQL Editor** untuk meng-upgrade tabel existing Anda secara aman:
+- `public.branches` (menambahkan kolom `is_active` & `is_default`, melindungi 8 cabang bawaan dari penghapusan, dan mencegah duplikasi)
+- `public.sales_observers` (membuka izin `GRANT`/RLS agar daftar sales/observer tersinkronisasi untuk semua pengguna)
+
+Kedua tabel juga otomatis ditambahkan ke publikasi **Supabase Realtime** tanpa menghapus atau mengubah data lama maupun tabel observasi Anda.
+
